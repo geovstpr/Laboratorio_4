@@ -2,6 +2,7 @@ package teccr.justdoitcloud.data;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Column;
@@ -11,6 +12,7 @@ import java.time.LocalDateTime;
 import java.time.LocalDate;
 
 @Data
+@AllArgsConstructor
 @Table("tasks")
 public class Task {
     @Id
@@ -21,7 +23,7 @@ public class Task {
     private final LocalDateTime createdAt;
     private final LocalDate deadline;
     @NotNull
-    private final Status status;
+    private Status status;
 
     @Column("user_id")
     private Long userId;

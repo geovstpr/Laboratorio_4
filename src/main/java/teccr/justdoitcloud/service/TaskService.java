@@ -20,6 +20,18 @@ public class TaskService {
         return taskRepository.findByUserId(user.getId());
     }
 
+    public void advanceStatus(Long taskId) {
+        Task task = taskRepository.findById(taskId)
+                .orElseThrow(() -> new RuntimeException("Tarea no encontrada: " + taskId));
+
+        switch (task.getStatus()) {
+            case PENDING   -> task.setStatus(Task.Status.INPROGRESS);
+            case INPROGRESS -> task.setStatus(Task.Status.DONE);
+            case DONE -> {} // no avanza
+        }
+        taskRepository.save(task);
+    }
+
     public void addTaskToUser(User user, Task task) {
         task.setUserId(user.getId());
         taskRepository.save(task);
